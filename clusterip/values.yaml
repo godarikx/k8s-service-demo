@@ -1,0 +1,20 @@
+replicaCount: 2
+
+image:
+  registry: ""  # Use Docker Hub (local registry can be configured after determining port)
+  repository: nginx
+  pullPolicy: IfNotPresent
+  tag: "1.25"
+  # To use local registry:
+  # 1. Determine port: minikube addons enable registry (check port message)
+  # 2. Load image: docker tag nginx:1.25 localhost:<PORT>/nginx:1.25 && docker push localhost:<PORT>/nginx:1.25
+  # 3. Set: registry: localhost:<PORT>
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 80
+
+nameOverride: ""
+fullnameOverride: ""
+

@@ -1,0 +1,8 @@
+service:
+  type: ExternalName
+  externalName: google.com  # External domain or service
+  port: 80
+
+nameOverride: ""
+fullnameOverride: ""
+
